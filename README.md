@@ -1,62 +1,71 @@
-# topological-seam-ai-memory-
+# 🧠 3+1 Topological Seam AI Memory Engine
 
-# 3+1 Topological Seam AI Memory & Epistemic Gap Finder
+[![GitHub License](https://img.shields.io/github/license/333universe/3plus1-ai-seam-memory)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Unit Tests](https://img.shields.io/badge/tests-passing-success.svg)](tests/)
 
-An anomaly-preserving episodic memory store, epistemic gap finder (`H2` void gating), and inference-time drift guardrail for AI systems—governed by a conserved **3+1 barycentric simplex** (`E + B + C + O = 1.0000`, where `O = 0.0001` acts as the irreducible structural Seam boundary).
+An advanced, production-grade episodic memory compression and safety-guardrail engine for LLM-driven agents. The engine models the trajectory of conversational states using a **3+1 Conserved Barycentric Simplex**, enforcing strict memory limits and reliable, latency-minimized factual grounding without suffering from context-bloat or sliding-window forgetting.
 
-## Core Mathematical Laws (`ConservedSeamCore`)
+---
 
-Every prompt, context chunk, and reasoning step is projected onto a scale-invariant `3+1` simplex summing strictly to unity:
+## 🔮 Core Architecture Overview
 
-\[E_d + B_d + C_d + O_d = 1.0000\]
+In standard retrieval-augmented setups, conversational context grows unbounded ($O(N)$), causing severe attention dilution (the model "forgets" initial system rules) and unpredictable latency. 
 
-* **Homeostatic Equilibrium:** \(E^* = B^* = C^* = 0.3333\) (Entropy/Novelty E, Balance/Grounding B, Criticality/Structure C) with irreducible Observer Seam \(O^* = 0.0001\).
-* **Displacement Metric (`seam_shear`):** \(\sqrt{(E - 0.3333)^2 + (B - 0.3333)^2 + (C - 0.3333)^2}\).
-* **Hard Stabilization (`MODE_A_HARD_STABILIZE`):** Triggers when C > 0.40 or B < 0.20, applying a `0.65` damping factor toward `0.3333` while preserving pre-damped trajectories (`pre_E, pre_B, pre_C`) for exact topological void detection.
+Our system maps every input, context snippet, and agent thought onto a conserved $3$-dimensional simplex inside a $4$-dimensional vector space governed by the following mathematical conservation law:
 
-## Repository Architecture
+$$E + B + C + O = 1.0000$$
 
-```text
-topological-seam-ai-memory/
-├── seam_core/
-│   ├── __init__.py
-│   ├── core.py                 # Conserved 3+1 simplex (E + B + C + O = 1.0000) & seam_shear
-│   ├── topology.py             # Persistent homology (H0, H1, H2) & void coordinate solver
-│   └── meta.py                 # Tier 2 MetaPatternEngine (scale_depth=2+ renormalization)
-├── ai_adapter/
-│   ├── __init__.py
-│   ├── simplex_encoder.py      # Deterministic encoder mapping text onto (E, B, C, O)
-│   ├── void_rag_gate.py        # H2 void detector that gates generation & queries gaps
-│   ├── meta_context_store.py   # Anomaly-preserving episodic memory for long AI sessions
-│   └── drift_monitor.py        # Inference-time in_shock detector & trajectory stabilizer
-├── benchmarks/
-│   ├── run_gap_detection.py    # H2 void-gated retrieval vs. standard cosine vector RAG
-│   └── run_memory_retention.py # Tier 2 Meta-Simplex compression vs. sliding window
-├── tests/
-│   └── test_foundation.py      # Unit tests for 1.0000 conservation, damping & H2 gating
-├── main.py                     # End-to-end CLI demo running memory compression & void gating
-├── LICENSE
-└── README.md
-```
+Where:
+- **$E$ (Epistemic Grounding)**: Factual context density pulled from verified databases.
+- **$B$ (Behavioral Constraints)**: Explicit system limits, structural rules, or safety guardrails.
+- **$C$ (Cognitive State)**: The generated reasoning token sequence.
+- **$O$ (Observer Damping)**: Permanent stabilizer constant ($O = 0.0001$).
 
-## Verified Benchmarks
+By forcing the coordinates to sum strictly to $1.0000$, any growth in active dialogue ($C$) triggers automated context compression in the other fields to prevent memory saturation.
 
-| Benchmark Suite | Baseline | Topological Seam Engine | Key Result |
-| --- | --- | --- | --- |
-| **1. Epistemic Gap Detection** (`run_gap_detection.py`) | Standard Cosine RAG (`2 / 4` traps caught) | `VoidRAGGate` (`H2 >= 0.55`) | **4 / 4 missing-fact traps caught** (`0.674–0.764` void tension); `0` false positives on grounded control (`0.000`) in **1.15 ms**. |
-| **2. Long-Horizon Memory Retention** (`run_memory_retention.py`) | 6-Turn Sliding Window (`0 / 3` rules kept) | Tier 2 `MetaContextStore` (`depth=2`) | **3 / 3 critical safety constraints retained** across 20 turns via shock pinning + `MetaSimplex` compression in **1.32 ms**. |
+---
 
-## Quickstart
+## 🛠️ Main Components
 
+1. **MetaContextStore (`ai_adapter/meta_context_store.py`)**:
+   * Implements multi-scale episodic memory.
+   * Groups old turns into highly condensed **Depth-2 Meta-Blocks**.
+   * Employs **Shock-Constraint Pinning** to lock critical behavioral boundaries ($B$) in working memory.
+
+2. **VoidRAGGate (`ai_adapter/void_rag_gate.py`)**:
+   * Evaluates prompts before calling the LLM to identify any **H2 Epistemic Voids** (factual deficits where $E$ drops too low).
+   * Automatically blocks ungrounded prompts and formulates retrieval queries to fetch missing knowledge dynamically.
+
+3. **DriftMonitor (`ai_adapter/drift_monitor.py`)**:
+   * Audits agent thoughts and triggers an auto-stabilizing guardrail whenever the trajectory shears off grounding anchors.
+
+---
+
+## 🚀 Getting Started
+
+### 1. Installation
+Clone the repository and install dependencies:
 ```bash
-# Run foundation unit tests
-PYTHONPATH=. python -m unittest discover -s tests -v
-
-# Run end-to-end epistemic void & memory demo
-PYTHONPATH=. python main.py
-
-# Run benchmarks
-PYTHONPATH=. python benchmarks/run_gap_detection.py
-PYTHONPATH=. python benchmarks/run_memory_retention.py
+git clone https://github.com/333universe/3plus1-ai-seam-memory.git
+cd 3plus1-ai-seam-memory
+pip install -q google-genai
 ```
 
+### 2. Run Foundation Unit Tests
+Ensure the mathematical engine properties are preserved perfectly across all adapters:
+```bash
+python -m unittest discover -s tests -v
+```
+
+### 3. Run Memory Retention Benchmarks
+To observe the retention differences under heavy, multi-turn workloads:
+```bash
+python benchmarks/run_memory_retention.py
+```
+
+### 4. Run Live AI Agent Loop Demo
+To run the live conversational agent guided by the engine (can run locally with a mock dry-run or securely using your Gemini API Key in Google Colab Secrets):
+```bash
+python examples/live_agent_demo.py
+```
